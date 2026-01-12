@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Identity Card</title>
+</head>
+<style>
+    body{
+        background-color: green;;
+        justify-content: center;
+        align-items: center;
+        min-height: 100%;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    #card{
+        visibility: hidden;
+        border: 1px solid black;
+        padding: 15px;
+        background-color: white;
+        text-align: center;
+        font-size: 20px;
+        font-weight: bold;
+        border-radius: 8px;
+        display: none;
+    }
+
+    #form{
+        background-color: white;;
+        border: 1px solid black;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+    }
+    #form img{
+        width: 150px
+    }
+    .fields{
+        border: 1px solid green;
+        padding: 8px;
+        margin: 5px;
+        border-radius: 340px;
+    }
+    #fields{
+        display: grid;
+    }
+    #submit{
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 30px;
+        background-color: green;
+        border: none;
+        color: white;
+        font-weight: bold;
+        font-size: 16px;
+    }
+   
+</style>
+<body>
+    <div id="page">
+    <!---Card HTML-->
+    <div id="card">
+        <img src="./avatr.jpg" alt="avate image" width="150px">
+        <p id="Name">Name: </p>
+        <p id="Age">Age: </p>
+        <p id="ID">ID: </p>
+        <p id="Address">Address: </p>
+        <p id="Job">Job: </p>
+    </div>
+
+    <!---Form HTML--->
+            <div id="form">
+            <img src="./logo.jpg" alt="company logo">
+            <div id="fields">
+            <input class="fields" type="text" id="name" placeholder="Enter name">
+            <input type="text" class="fields" id="age" placeholder="Enter Age">
+            <input type="text" id="address" class="fields" placeholder="Enter Address">
+            <input type="text" id="job" class="fields" placeholder="Enter job">
+        </div>
+
+            <button id="submit" onclick="submitForm(event)">Generate Card</button>
+
+        </div>
+
+    </div>
+</body>
+</html>
+
+<script>
+
+//generate the unique ID
+function generateID(){
+    const char = "abcdefghijklmn1234567890ABCDEFGHIJKLMOOPQRSTUVWXYZopqrstwxyz";
+    let result = '';
+    for (let i = 0; i < 8; i++){
+        result += char.charAt(Math.floor(Math.random() * char.length));
+    }
+    return result;
+}
+
+function submitForm(event){
+    event.preventDefault();//prevent any default browser action
+
+    //get the values from the fields
+
+let name = document.getElementById("name").value.trim();
+let age = document.getElementById("age").value.trim();
+let address = document.getElementById("address").value.trim();
+let job = document.getElementById("job").value.trim();
+
+    //if the values are empty
+    if (!name || !age || !address || !job){
+        alert( 'Fields cannot be empty')
+    } else{
+
+    //Hide the form when the card shows
+    document.getElementById("form").style.visibility = "hidden"
+    document.getElementById("card").style.visibility = "visible";
+
+    //show the values on the card
+    document.getElementById("Name").innerText = name;
+    document.getElementById("Age").innerText = age;
+    document.getElementById("ID").innerText = generateID();
+    document.getElementById("Address").innerText = address;
+    document.getElementById("Job").innerText = job;
+    };
+}
+
+</script>
